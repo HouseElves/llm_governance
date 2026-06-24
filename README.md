@@ -29,6 +29,8 @@ LLM governance answers different questions:
 - How is a feature divided into reviewable slices?
 - What artifact must the code writer deliver?
 - How is generated work evaluated?
+- What authority may the reviewer exercise?
+- How are speculative risks escalated?
 - How are corrections requested and verified?
 - Which decisions are durable across projects?
 
@@ -60,8 +62,8 @@ assignment:
 - objective;
 - repository state relevant to the task;
 - files permitted or expected to change;
-- APIs and records required;
-- tests;
+- accepted public APIs, records, observable behavior, and invariants;
+- evidence and tests required;
 - explicit non-goals;
 - acceptance criteria;
 - delivery format.
@@ -78,12 +80,27 @@ Examples:
 - prompt-construction rules;
 - evaluator strategy;
 - artifact-handoff policy;
-- review heuristics;
+- review heuristics and reviewer-authority limits;
+- speculative-risk escalation;
 - correction policy;
 - context-handoff policy.
 
 The code-writing model receives the compiled consequences of these policies,
 not the private rationale or evaluator strategy behind them.
+
+## Review authority
+
+The reviewer enforces the accepted contract and established conventions. It
+does not strengthen those conventions through correction prompts.
+
+A blocker requires both an existing governing authority and a demonstrated
+defect on a supported path, failed gate, governance violation, or false public
+claim. Speculative risks go first to the human owner in a short decision
+question.
+
+Implementation prompts likewise specify outcomes and boundaries, not private
+helper topology. The code writer owns reasonable internal design choices within
+the visible contract.
 
 ## Repository layout
 
@@ -144,9 +161,13 @@ For a new project:
    `policies/artifact_delivery.md`.
 6. Review the delivered artifact using
    `templates/slice_review_checklist.md`.
-7. Produce a bounded correction prompt when necessary.
-8. Record cross-project process changes in `governance_log.md`.
-9. Record product-specific changes in the governed project's own design log.
+7. Qualify blockers against existing authority and a demonstrated supported
+   path.
+8. Ask the human owner a short question before turning speculative risk into a
+   generator constraint.
+9. Produce a bounded correction prompt only for confirmed defects.
+10. Record cross-project process changes in `governance_log.md`.
+11. Record product-specific changes in the governed project's own design log.
 
 ## Naming
 

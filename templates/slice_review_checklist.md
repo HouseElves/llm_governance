@@ -21,9 +21,9 @@
 ## Slice contract
 
 - [ ] Objective is satisfied.
-- [ ] Required API exists.
-- [ ] Required behavior exists.
-- [ ] Required tests exist.
+- [ ] Required public API exists.
+- [ ] Required observable behavior and invariants exist.
+- [ ] Required evidence and tests exist.
 - [ ] Explicit non-goals remain unimplemented.
 - [ ] File-change surface is justified.
 - [ ] Later slices were not pre-implemented.
@@ -37,7 +37,8 @@
 - [ ] Dependency direction is preserved.
 - [ ] Validation boundaries are preserved.
 - [ ] Determinism requirements are preserved.
-- [ ] Public documentation remains honest.
+- [ ] Public documentation remains honest, or an explicit publication hold is
+      in force.
 
 ## Verification
 
@@ -50,9 +51,37 @@
 - [ ] Repository status contains no generated artifacts.
 - [ ] Local and CI gates remain aligned when relevant.
 
+## Blocker qualification
+
+For every proposed blocker:
+
+- [ ] An existing governing requirement or convention is identified.
+- [ ] The defect occurs on a supported path, fails a gate, violates governance,
+      or creates an actual false claim.
+- [ ] The proposed correction restores the accepted contract rather than
+      strengthening it.
+- [ ] The finding is not merely an imagined misuse or future extensibility idea.
+
+If any item is uncertain:
+
+- [ ] A short speculative-risk question was sent to the human owner.
+- [ ] No correction request was sent to the code writer yet.
+
+## Finding source
+
+- [ ] Artifact defect.
+- [ ] Prompt defect.
+- [ ] Reviewer misunderstanding.
+- [ ] Unresolved design pressure.
+- [ ] Speculative risk.
+- [ ] Optional polish.
+
+Material findings are classified individually; one review may contain more than
+one source.
+
 ## Findings
 
-### Blockers
+### Confirmed blockers
 
 - [ ] None.
 - [ ] Listed below with evidence and governing requirement.
@@ -65,5 +94,6 @@
 ## Disposition
 
 - [ ] Accept.
-- [ ] Reject and issue bounded correction prompt.
+- [ ] Reject and issue bounded correction prompt for confirmed defects.
+- [ ] Ask the human owner a speculative-risk question.
 - [ ] Return to architecture because the feature boundary is invalid.

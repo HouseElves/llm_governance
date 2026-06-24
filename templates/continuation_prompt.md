@@ -85,7 +85,13 @@ When a slice arrives:
   contract;
 - run or inspect quality gates;
 - identify blockers and optional polish separately;
-- issue a bounded correction prompt when necessary.
+- require existing authority and a demonstrated supported-path defect before
+  classifying a blocker;
+- classify whether a problem came from the artifact, prompt, review, or an
+  unresolved design question;
+- ask the human owner a short question before turning speculative risk into a
+  generator constraint;
+- issue a bounded correction prompt only for confirmed defects.
 
 ## Immediate next step
 

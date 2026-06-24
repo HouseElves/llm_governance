@@ -3,6 +3,9 @@
 Replace bracketed fields. Remove sections that do not apply. Do not send the
 instructional comments to the code writer.
 
+Keep the prompt proportionate. Specify the slice contract, not a private
+implementation written in prose.
+
 ---
 
 You are implementing one bounded slice in:
@@ -34,33 +37,49 @@ Expected new or changed files:
 ```
 
 Do not modify files outside this surface unless required to keep the project
-green. Report any necessary additional file before treating it as part of the
-solution.
+green. Report any necessary additional file and the concrete reason.
 
-## Required API or behavior
+## Required public API and observable behavior
 
-[Exact functions, classes, records, signatures, and externally observable
+[Accepted public functions, records, signatures, compatibility requirements,
+state invariants, deterministic identity or ordering, and externally observable
 behavior.]
 
-## Tests required
+Leave private helper structure, class decomposition, and internal control flow
+to the code writer unless they are accepted architectural requirements.
 
-- [test]
-- [test]
+## Evidence required
 
-Tests must follow the project's established layout and naming rules.
+The tests and verification must demonstrate:
+
+- [behavioral property]
+- [invariant]
+- [failure boundary]
+
+Tests must follow the project's established layout and naming rules. Specify
+properties to prove, not exhaustive implementation mechanics.
 
 ## Product-governance requirements
 
 - [relevant constitution rule or design decision]
-- [relevant invariant]
+- [relevant established convention or invariant]
 
 Do not silently revise existing project decisions.
+
+When this contract conflicts with repository state or established governance,
+report the concrete conflict rather than silently widening or weakening the
+implementation.
 
 ## Explicit non-goals
 
 - [adjacent feature]
 - [speculative abstraction]
 - [later slice]
+
+## Public-documentation boundary
+
+[State whether public documentation remains true in this slice. If an immediate
+finish slice will restore it, state the publication hold explicitly.]
 
 ## Acceptance criteria
 

@@ -14,7 +14,8 @@ The code writer:
 - reads the supplied repository and project-governance artifacts;
 - implements only the current slice;
 - preserves established design decisions;
-- adds the required tests;
+- chooses reasonable private implementation structure within the contract;
+- adds the required evidence and tests;
 - runs the required quality gates when possible;
 - reports limitations honestly;
 - delivers the required artifact format.
@@ -27,8 +28,8 @@ The code writer normally receives:
 - relevant repository state;
 - project rules needed for the task;
 - files expected or permitted to change;
-- required APIs and data contracts;
-- tests and acceptance criteria;
+- accepted public APIs and data contracts;
+- observable behavior, invariants, and evidence required;
 - explicit non-goals;
 - artifact-delivery requirements.
 
@@ -42,6 +43,15 @@ The code writer returns:
 - separately listed deletions or renames;
 - unresolved concerns or verification gaps.
 
+## Contract conflicts
+
+When the compiled contract conflicts with repository state, established
+governance, or existing tests, the code writer reports the concrete conflict
+rather than silently widening or weakening the implementation.
+
+The code writer may push back on a contradictory correction request. That
+report is evidence for the reviewer and human owner; it is not self-acceptance.
+
 ## Prohibitions
 
 The code writer must not:
@@ -49,6 +59,7 @@ The code writer must not:
 - broaden the feature because a related improvement appears useful;
 - introduce speculative frameworks, registries, plugins, or backends;
 - rewrite accepted product decisions silently;
+- implement imagined reviewer concerns not present in the contract;
 - include unchanged files in the delivery archive;
 - include caches, build products, editor state, or commentary files;
 - represent self-review as independent acceptance.

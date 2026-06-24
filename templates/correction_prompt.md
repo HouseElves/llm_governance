@@ -1,7 +1,10 @@
 # Template: Correction Prompt
 
-Replace bracketed fields. Include only blocking corrections and tests needed to
-prove them.
+Replace bracketed fields. Include only confirmed blocking defects and the
+evidence needed to prove their correction.
+
+Do not use this template to investigate reviewer uncertainty or strengthen a
+convention that the human owner has not approved.
 
 ---
 
@@ -26,22 +29,26 @@ The following delivered files were read fresh:
 [path]
 ```
 
-## Blocking defect
+## Confirmed blocking defect on a supported path
 
 [Precise description of the defect.]
 
 ## Evidence
 
-[Observed behavior, code location, failed test, or violated claim.]
+[Observed behavior, code location, failed test, failed gate, or false claim.]
 
-## Governing requirement
+## Existing governing requirement
 
-[Slice acceptance criterion, constitution rule, design decision, or existing
-contract.]
+[Slice acceptance criterion, constitution rule, design decision, established
+repository convention, or existing contract.]
+
+This correction restores the accepted requirement. It does not introduce a new
+or strengthened convention.
 
 ## Required correction
 
-[Exact behavior required.]
+[Observable behavior required after correction. Avoid prescribing private
+helper topology unless it is itself governed.]
 
 ## Files permitted or expected to change
 
@@ -52,16 +59,16 @@ contract.]
 
 Preserve accepted behavior outside this correction.
 
-## Tests required
+## Evidence required
 
-- [regression test]
+- [regression property or test]
 - [quality gate]
 
 ## Explicit non-goals
 
 - Do not implement the next slice.
-- Do not redesign the accepted API unless the correction explicitly requires
-  it.
+- Do not strengthen the governing convention.
+- Do not redesign the accepted API unless the confirmed defect requires it.
 - Do not perform unrelated cleanup.
 - [specific non-goal]
 
@@ -87,4 +94,4 @@ Return:
 3. exact commands run and results;
 4. any remaining unverified criterion.
 
-Do not broaden the correction beyond the defect described above.
+Do not broaden the correction beyond the confirmed defect described above.

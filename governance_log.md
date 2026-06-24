@@ -318,3 +318,150 @@ until repeated manual use exposes stable structure.
 
 At least three governed projects repeat the same mechanical work and the
 automation boundary can be described without project-specific exceptions.
+
+---
+
+### G11. Blocking Review Findings Require Existing Authority
+
+A review finding blocks acceptance only when it demonstrates a violation of an
+existing visible requirement or established repository convention.
+
+#### Rationale
+
+The reviewer is powerful enough to create scope creep. A hypothetical misuse,
+possible future pressure, or newly preferred stricter rule can be mistaken for
+a defect and converted into generator work.
+
+That is especially costly when implementation-model capacity is scarce. The
+reviewer must distinguish a defect in the submitted artifact from a desire to
+strengthen the governing contract.
+
+#### Consequences
+
+Before classifying a finding as a blocker, the reviewer identifies:
+
+- the slice criterion, project rule, design decision, quality gate, or
+  established convention that governs it; and
+- the supported path, incorrect output, failed invariant, false claim, or
+  concrete repository state that demonstrates the violation.
+
+If the finding depends on first changing or strengthening the convention, it is
+not yet a blocker.
+
+#### Revisit When
+
+A class of defects repeatedly escapes review because the governing authority is
+implicit or scattered. The response is to clarify that authority, not to permit
+reviewers to invent requirements ad hoc.
+
+---
+
+### G12. Speculative Risks Escalate to the Human Owner First
+
+A speculative defect scenario is presented to the human owner before it is
+turned into a correction request for the code writer.
+
+#### Rationale
+
+Reviewer uncertainty belongs in the architecture conversation, not in the
+implementation queue. Using the code-writing model to explore an unsettled
+review theory wastes budget, contaminates context, and can create unnecessary
+cross-cutting changes.
+
+#### Consequences
+
+The reviewer asks one short question containing:
+
+- the speculated scenario;
+- the difficulty it may present;
+- one proposed response and its scope or cost; and
+- the practical consequence of doing nothing.
+
+The human owner then chooses whether to:
+
+- strengthen the convention;
+- retain case-by-case reviewer enforcement;
+- accept the risk;
+- defer the question.
+
+The code writer is contacted only after the requirement is settled.
+
+#### Revisit When
+
+The escalation format becomes too terse to support informed decisions. Follow-up
+questions remain available; the initial escalation should still be brief.
+
+---
+
+### G13. Slice Prompts Specify Contracts, Not Private Implementation Topology
+
+The architect/reviewer acts as program and development manager for the slice,
+not as the implementing engineer.
+
+#### Rationale
+
+Prompts that prescribe private classes, helper decomposition, validation order,
+and exhaustive tests effectively write the implementation in prose. They reduce
+the code writer to transcription, blur responsibility, and make prompt defects
+look like implementation defects.
+
+#### Consequences
+
+Slice prompts normally specify:
+
+- the objective and accepted starting state;
+- observable behavior and invariants;
+- accepted public APIs and records;
+- dependency and scope boundaries;
+- properties the tests must demonstrate;
+- acceptance gates and artifact delivery.
+
+Private topology is prescribed only when it is itself an accepted product or
+architecture decision.
+
+Prompt length should remain proportionate to the slice. Additional detail must
+earn its place by defining an externally meaningful contract or preventing a
+known, demonstrated source of drift.
+
+#### Revisit When
+
+A code writer repeatedly produces incompatible private structures despite a
+clear observable contract. The human owner may then promote the required
+topology into an explicit architectural decision.
+
+---
+
+### G14. Review Findings Identify Their Source
+
+Review reports distinguish where a problem originated before assigning
+correction work.
+
+#### Rationale
+
+Not every failed outcome is a code-writer defect. A bad prompt, reviewer
+misunderstanding, unresolved design pressure, or stale public boundary can all
+produce an unacceptable artifact.
+
+Misclassification sends the wrong correction to the wrong role and obscures
+what the governance process itself must improve.
+
+#### Consequences
+
+Findings are classified as one of:
+
+- artifact defect;
+- prompt defect;
+- reviewer misunderstanding;
+- unresolved design pressure;
+- speculative risk;
+- optional polish.
+
+Only confirmed artifact defects normally enter a correction prompt. Prompt
+defects are repaired in prompt compilation. Reviewer misunderstandings are
+withdrawn. Design pressure returns to the human owner. Speculative risks follow
+G12.
+
+#### Revisit When
+
+The categories prove too fine-grained to improve decisions. They may be merged,
+but the distinction between implementation defect and process defect remains.

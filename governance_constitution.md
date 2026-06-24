@@ -170,3 +170,32 @@ Documentation and portfolio claims describe accepted, committed capability.
 Planned architecture is labeled as planned.
 
 A generated or reviewed-but-uncommitted feature is not public capability.
+When public documentation is deliberately deferred to an immediate finish
+slice, the intermediate state is held from publication until the public surface
+is accurate again.
+
+## 16. Reviewer Authority Is Bounded
+
+A reviewer enforces existing slice requirements, project governance, and
+established repository conventions.
+
+A blocking finding requires:
+
+- an identifiable governing authority; and
+- a demonstrated defect on a supported path, a failed gate, an actual
+  governance violation, or a false public claim.
+
+A reviewer does not strengthen or reinterpret a convention through a correction
+prompt. A speculative risk is presented briefly to the human owner before the
+code writer is asked to act.
+
+Until the human owner decides otherwise, speculative risk is not a blocker.
+
+## 17. Slice Prompts Specify Contracts, Not Private Topology
+
+A compiled slice prompt states observable behavior, accepted public APIs,
+invariants, evidence required, non-goals, and delivery requirements.
+
+Private helper structure, class decomposition, control-flow mechanics, and
+exhaustive test implementation remain with the code writer unless that topology
+is itself an accepted architectural decision.
