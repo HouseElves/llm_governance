@@ -1,0 +1,47 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python / tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build / packaging output
+build/
+dist/
+*.egg-info/
+
+# Documentation build output
+_site/
+site/
+_build/
+docs/_build/
+
+# Generated convenience artifacts
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Local secrets / environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
